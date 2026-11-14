@@ -23,12 +23,10 @@ if(chunks.length ===0 ){
     const error=new Error ("No text chunk found in the up loaded file");
     error.statusCode=400;    
 }
-// console.log("chunks================",chunks)
 console.log("save on db and embedding")
 try{
     for(const chunk of chunks ){
     const embeddedChunk = await embeddingResult(chunk)
-    // console.log(embeddedChunk)
     await safeExecute(
         "INSERT INTO constitution_chunks (chunk_text, embedding) VALUES (?, ?)",
         [chunk, JSON.stringify(embeddedChunk )]
@@ -50,5 +48,4 @@ return {
 
 
 
-console.log("ooooooooo",chunk)
 }
