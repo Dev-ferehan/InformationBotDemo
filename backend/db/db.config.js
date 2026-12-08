@@ -5,8 +5,12 @@ export const db=mysql.createPool({
     database:process.env.DB_NAME,
     user:process.env.USER,
     password:process.env.DB_PASS,
-    host:process.env.HOST  || localhost,
-    port:process.env.DB_PORT
+    host:process.env.HOST  ,
+    port:process.env.DB_PORT,
+    ssl: { rejectUnauthorized: false },
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 })
 
 const ensureParams = params => {
