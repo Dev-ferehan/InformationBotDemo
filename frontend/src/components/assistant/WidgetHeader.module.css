@@ -179,8 +179,9 @@
   transform: translateY(-1px);
 }
 
-.widgetTab.tabActive {
-  background: var(--blue);
+.widgetTab.tabActive,
+.guidesButton.tabActive {
+  background: rgba(107, 85, 252, 0.854);
   color: white;
 }
 

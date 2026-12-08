@@ -44,9 +44,11 @@ function WidgetHeader({ activeTab, setActiveTab, serviceMode, setServiceMode, on
         >{isAmharic ? 'የሕግ ምክክር ' : 'Legal Consultation '}
         </button>
         <button
-          className={styles.guidesButton}
+          role="tab"
           type="button"
           aria-label={isAmharic ? 'መመሪያዎች' : 'Guides'}
+          aria-selected={activeTab === 'articles'}
+          className={`${styles.guidesButton} ${activeTab === 'articles' ? `${styles.tabActive} active` : ''}`}
           onClick={() => setActiveTab('articles')}
         ><BookOpen size={16} /><span>{isAmharic ? 'መመሪያዎች' : 'Guides'}</span></button>
         </div>

@@ -2,7 +2,7 @@ import { sendMessageToAI ,chatWithFileService} from "../services/chat.service.js
 
 export const chatComponent = async (req, res, next) => {
   try {
-    const { userQuery, language, topicContext, additionalContext } = req.body;
+    const { userQuery, language, serviceMode, topicContext, additionalContext } = req.body;
 
     if (!userQuery) {
       return res.status(400).json({
@@ -14,6 +14,7 @@ export const chatComponent = async (req, res, next) => {
     const aiResponse = await sendMessageToAI({
       userQuery: userQuery,
       targetLanguage: language,
+      serviceMode,
       topicContext: topicContext || "General Public Service",
       additionalContext: additionalContext || "Direct User Question",
     });
@@ -38,12 +39,14 @@ export const chatWithFileController = async (req, res, next) => {
     const file = req.file; 
     const userQuery = req.body.userQuery || "explain about this image or file";
     const language = req.body.language || 'en';
+    const serviceMode = req.body.serviceMode || 'Government Services';
     const topicContext = req.body.topicContext || '';
 
     const aiResponse = await chatWithFileService({
       file,
       userQuery,
-      language,
+      targetLanguage: language,
+      serviceMode,
       topicContext
     });
 

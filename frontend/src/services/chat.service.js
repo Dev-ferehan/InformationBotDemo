@@ -3,6 +3,7 @@ import { apiClient } from "./api.client.js";
 export const sendMessageToAI = async ({
   userQuery,
   language,
+  serviceMode,
   topicContext,
   additionalContext,
 }) => {
@@ -10,17 +11,18 @@ export const sendMessageToAI = async ({
     const response = await apiClient.post(`/api/chat`, {
       userQuery,
       language,
+      serviceMode,
       topicContext,
       additionalContext,
     });
 
     return response?.data?.data || response?.data;
   } catch (error) {
-    console.log(error);
+    throw error;
   }
 };
 
-export async function uploadDocument(file,{ userQuery, language, topicContext, additionalContext}) {
+export async function uploadDocument(file,{ userQuery, language, serviceMode, topicContext, additionalContext}) {
     if (!file) return null;
 
     const formData = new FormData();
@@ -28,6 +30,7 @@ export async function uploadDocument(file,{ userQuery, language, topicContext, a
     
     if (userQuery) formData.append('userQuery', userQuery);
     if (language) formData.append('language', language);
+    if (serviceMode) formData.append('serviceMode', serviceMode);
     if (topicContext) formData.append('topicContext', topicContext);
     if (additionalContext) formData.append('additionalContext', additionalContext);
 

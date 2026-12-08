@@ -32,24 +32,24 @@ function PublicServicePage() {
     setSelectedFile(null);
     try {
       let reply;
+      const activeServiceMode =
+        serviceMode === "legal" ? "Legal Consultation" : "Government Services";
       if(fileToSend){
         reply = await uploadDocument(fileToSend, {
           userQuery: value || "ስለዚህ ሰነድ/ምስል አብራርቶ ስጠኝ",
           language: language,
+          serviceMode: activeServiceMode,
           topicContext:
-            serviceMode === "legal"
-              ? "Legal Consultation/Document Review"
-              : "Government Services",
+            serviceMode === "legal" ? "Legal Consultation/Document Review" : "Government Services",
           additionalContext: `Attached File: ${fileToSend.name}`,
         });
       }else{
         reply = await sendMessageToAI({
           userQuery: value,
           language: language,
+          serviceMode: activeServiceMode,
           topicContext:
-            serviceMode === "legal"
-              ? "Legal Consultation/Document Review"
-              : "Government Services",
+            serviceMode === "legal" ? "Legal Consultation/Document Review" : "Government Services",
           additionalContext: "Typed directly in chat input",
         });
       }
